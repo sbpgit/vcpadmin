@@ -1,0 +1,35 @@
+<core:FragmentDefinition 
+    xmlns="sap.m" 
+    xmlns:core="sap.ui.core" 
+    xmlns:f="sap.ui.layout.form">
+
+    <Dialog class="CreateDialog" contentWidth="20vw" id ="dialog1UAV" title="Create User">
+        <content>
+            <f:SimpleForm
+                layout="ResponsiveGridLayout"
+                editable="true"
+                labelSpanM="3"
+                emptySpanM="1"
+                columnsM="2">
+
+                <!-- User Email -->
+                <Label text="User" required="true" />
+                <Input 
+                    type="Email" 
+                    id="User1UAV" 
+                    liveChange="onEmailLiveChange"  
+                    placeholder="Enter Email ID" 
+                    class="sapUiSmallMarginBottom" />
+
+            </f:SimpleForm>
+        </content>
+
+        <!-- Footer Buttons -->
+        <beginButton>
+            <Button id="oCreate" text="Create" type="Emphasized" press="for_Create" />
+        </beginButton>
+        <endButton>
+            <Button text="Cancel" type="Default" press="onReject" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

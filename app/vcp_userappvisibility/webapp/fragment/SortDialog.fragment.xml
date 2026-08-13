@@ -1,0 +1,11 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<ViewSettingsDialog
+		confirm=".onSortConfirm" sortDescending="false">
+		<sortItems>
+			<ViewSettingsItem text="Name" key="ROLE_NAME" selected="true"/>
+			<ViewSettingsItem text="Description" key="DESCRIPTION"  />
+		</sortItems>
+	</ViewSettingsDialog>
+</core:FragmentDefinition>

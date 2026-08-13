@@ -1,0 +1,36 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+  <Dialog id="productVHD" title="" resizable="true" draggable="true" contentWidth="600px" contentHeight="500px">
+    <content>
+      <Table id="productVhdTable" mode="MultiSelect" selectionChange=".onProductVhdSelectionChange" sticky="ColumnHeaders,HeaderToolbar" busyIndicatorDelay="0" updateFinished="onTableUpdateFinished"  items="{productModel>/}">
+      <headerToolbar>
+        <OverflowToolbar>
+        <Title id="productVhdTableTitle" text="Products" />
+      <ToolbarSpacer />
+          <SearchField
+              id="searchProductVhd"
+              width="45%"
+              search=".onSearchProductVhd"
+              placeholder="Search by Product ID"
+          />
+        </OverflowToolbar>
+      </headerToolbar>
+        <columns>
+          <Column><Text text="Product ID" /></Column>
+          <Column><Text text="Description" /></Column>
+        </columns>
+        <items>
+          <ColumnListItem>
+            <cells>
+              <Text text="{productModel>PRODUCT_ID}" />
+              <Text text="{productModel>PROD_DESC}" />
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+    </content>
+    <buttons>
+      <Button text="OK" press=".onProductVHConfirm" />
+      <Button text="Cancel" press=".onProductVHCancel" />
+    </buttons>
+  </Dialog>
+</core:FragmentDefinition>

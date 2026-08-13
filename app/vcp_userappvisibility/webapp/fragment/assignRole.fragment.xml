@@ -1,0 +1,26 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Dialog id="assignRoleDialog" title="Assign Roles" contentWidth="600px" contentHeight="auto">
+        <VBox class="sapUiSmallMargin">
+            <SearchField id="searchAssignRole" width="100%" liveChange=".onSearchAssignRoles" placeholder="RoleName/Description" />
+            <Table id="availableRolesTable" items="{unassignedRolesModel>/}" mode="MultiSelect" noDataText="All roles assigned" selectionChange=".onAssignRoleSelectionChange">
+                <columns>
+                    <Column><Text text="Role Name" /></Column>
+                    <Column><Text text="Description" /></Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <Text text="{unassignedRolesModel>ROLE_NAME}" />
+                        <Text text="{unassignedRolesModel>DESCRIPTION}" />
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </VBox>
+
+        <beginButton>
+            <Button id="assignRoleConfirmBtn" enabled="false" text="Assign" type="Emphasized" press=".onAssignRolesConfirm" />
+        </beginButton>
+        <endButton>
+            <Button text="Cancel" press=".onAssignRolesCancel" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,41 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns:l="sap.ui.layout"
+	xmlns:form="sap.ui.layout.form">
+	<Dialog title="" id="prefTitleSYSCON" contentWidth="50vw" >
+<form:SimpleForm id="prefFormSYSCON"
+				maxContainerCols="1"
+				editable="true">
+
+			<Label text="Configuration" required="true" />
+			<Input id="prefIdSYSCON" value="" maxLength="50"  width="80%" showValueHelp="true" valueHelpOnly="true" valueHelpRequest="CreateprefValueHelp"/>
+
+            <Label text="Configuration ID" required="false" />
+			<Input id="prefDescSYSCON" value="" maxLength="150" width="80%" placeholder="Length cannot be more than 150 Characters" />
+
+             <Label text="Value" required="true"/>
+             <Input id="prefValueSYSCON"  value="" maxLength="50" width="80%" placeholder="Length cannot be more than 50 Characters" />
+
+			    <Label text="Value" required="true"/>
+         	<Switch state="true"  id="prefSwitchSYSCON" customTextOn="Yes" customTextOff="No">
+				<layoutData>
+					<FlexItemData growFactor="1" />
+				</layoutData>
+			</Switch>
+
+			  <Label text="Value" required="true"/>
+			  <ComboBox id="prefTimeZoneSYSCON"
+				items="{
+					path: '/data',
+					sorter: { path: '' }
+				}">
+				<core:Item key="{}" text="{}" />
+			</ComboBox>
+
+			<Label text="Value" required="true"/>
+             <Input id="prefRecordsSYSCON"  value="" liveChange="onChangeRecords" type="Number" maxLength="50" width="80%" placeholder="Maximum 50,000 records" />
+</form:SimpleForm>
+		<buttons>
+            <Button type='Accept' text="{i18n>save}" press="onSavePreference"></Button>
+			<Button type='Reject' text="{i18n>close}" press="onClosePref"></Button>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>

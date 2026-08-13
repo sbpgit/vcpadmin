@@ -1,0 +1,481 @@
+<mvc:View
+    controllerName="vcpapp.vcpuserappvisibilityrole.controller.Home"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns:layout="sap.ui.layout"
+    xmlns:l="sap.ui.layout"
+    xmlns:u="sap.ui.unified"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:ui="sap.ui.table"
+    	xmlns:uxap="sap.uxap"
+>
+     <!-- FlexibleColumnLayout wrapper -->
+    <f:FlexibleColumnLayout id="fcl">
+
+        <!-- Begin (Left) Column: Users + Tabs -->
+        <f:beginColumnPages>
+            <Page id="pageUsers">
+        <subHeader>
+            <Toolbar>
+                <IconTabHeader
+                    id="idIconTabHeader"
+                    select="onTabSelect"
+                    mode="Inline"
+                    >
+                    <items>
+                        <IconTabFilter
+                            id="userTabFilter"
+                            text="Users"
+                            key="users">
+                                
+                        </IconTabFilter>
+
+                        <IconTabFilter
+                            id="roleTabFilter"
+                            text="Roles"
+                            key="roles"
+                            
+                            >
+                        </IconTabFilter>
+                    </items>
+	            </IconTabHeader>
+                
+            </Toolbar>
+        </subHeader>
+       
+    	
+        
+        <Table
+            id="otabUAV"
+            mode="SingleSelectLeft"
+            items="{path: '/aItems'}"
+            selectionChange="onBtnSelect"
+            inset="false"
+            sticky="ColumnHeaders,HeaderToolbar,InfoToolbar"
+            class="oTable"
+            growing="true"
+            growingScrollToLoad="true" 
+            >
+            <headerToolbar>
+                <OverflowToolbar>
+                    <SearchField
+                        id="headSearchUAV"
+                        width="35%"
+                        liveChange="onSearch"
+                        placeholder="Search by User"
+                    />
+                    <ToolbarSpacer />
+                    <Button
+                        id="idAddUAV"
+                        text="Create"
+                        type="Emphasized"
+                        icon="sap-icon://add"
+                        press="onCreate"
+                        tooltip="Create User"/>
+                    <Button
+                        id="idCopyUAV"
+                        text="Copy"
+                        icon="sap-icon://copy"
+                        press="onCopy"
+                        tooltip="Copy"
+                    />
+                    <Button icon="sap-icon://refresh" type="Transparent" tooltip="Refresh" press=".onAfterRendering" />
+                     <MenuButton 
+                                icon="sap-icon://excel-attachment" 
+                                tooltip="Export/Import">
+
+                                <menu>
+                                    <Menu itemSelected="onMenuAction">
+                                        <MenuItem 
+                                            text="Export All Users" 
+                                            icon="sap-icon://download" 
+                                            press=".onExportUsers"
+                                        />
+                                        <MenuItem 
+                                            text="Import Users" 
+                                            icon="sap-icon://upload"  
+                                            press=".onImportUsers"
+                                        />
+                                    </Menu>
+                                </menu>
+
+                            </MenuButton>
+                    <Button class="classHdr" icon="sap-icon://sys-help" id="idNav3PRD" press="onNavPress" type="Emphasized" tooltip="Help Document"/>
+                </OverflowToolbar>
+            </headerToolbar>
+
+            <columns>
+                <Column width="50%">
+                    <Text text="User" />
+                </Column>
+                <Column width="40%">
+                    <Text text="Last Updated" />
+                </Column >
+                 <Column width="10%">
+                    <Text text="Actions" />
+                </Column>
+            </columns>
+
+            <items>
+                <ColumnListItem type="Navigation" press=".onUserPress">
+                    <cells>
+                        <ObjectIdentifier
+                            id="_IDGenText6UAV"
+                            title ="{
+                               path: 'USER',
+                                formatter: '.extractNameFromEmail'
+                            }"
+                        />
+                     <Label text="{
+                    path: 'UPDATED_TIME',
+                    formatter: '.formatter.formatTimestamp'
+                }"/>
+                          <HBox>
+           <Button text="" tooltip="Delete User"  icon="sap-icon://delete" press=".onDelete" type="Transparent"></Button>
+            </HBox>
+                        
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+
+<!-- Roles Table -->
+
+     <ui:Table
+    id="rolesTable"
+    class="myRolesTable"
+    rows="{rolesModel>/}"
+    selectionMode="Single"
+    visibleRowCount="20"
+    enableColumnReordering="true"
+    rowSelectionChange=".roleTableSelectionchg">
+
+    <ui:extension>
+        <OverflowToolbar>
+            <SearchField
+                id="idSearchRAllRoles"
+                width="35%"
+                liveChange=".allRolesSearch"
+                placeholder="Search by RoleName/Description"
+            />
+
+            <ToolbarSpacer />
+             <Button
+                id="idDownloadRole"
+                text="Download"
+                type="Transparent"
+                icon="sap-icon://download"
+                press=".onDownloadRoles"
+               visible="false"
+               enabled="false"
+               tooltip="Download Selected Roles"
+            />
+              <Button
+                id="idDeleteRole"
+                text="Delete"
+                type="Transparent"
+                icon="sap-icon://delete"
+                press=".onDeleteRole"
+               visible="false"
+               enabled="false"
+               tooltip="Delete Selected Roles"
+            />
+            <Button 
+            text="" icon="sap-icon://multi-select" type="Transparent" tooltip="Select multiple roles" press="toggleSelection"
+            ></Button>
+            <Button
+                id="idAddRole"
+                text="Create"
+                type="Emphasized"
+                icon="sap-icon://add"
+                press=".onOpenRoleWizard"
+                tooltip="Create New Role"
+            />
+        <Button
+                        id="idCopyRole"
+                        text="Copy"
+                        icon="sap-icon://copy"
+                        press="onCopyRole"
+                        enabled="false"
+                        tooltip="Create a Copy of Role"
+                    />
+                    <VBox class="hiddenUploader">
+       <u:FileUploader
+        id="RolesfileUploader"
+        name="pdfFile"
+        fileType="pdf"
+        mimeType="application/pdf"
+        change="onFileChange"
+        uploadOnChange="false"
+    />
+    </VBox>
+
+    <Button
+        text="Upload"
+        press="onSelectPDF"
+        type="Transparent"
+        icon="sap-icon://pdf-attachment"
+        tooltip="Upload PDF"
+    />
+          
+        </OverflowToolbar>
+    </ui:extension>
+
+    <ui:columns>
+
+        <ui:Column width="24%" sortProperty="ROLE_NAME"  sortOrder="Ascending">
+            <Label text="Name" />
+            <ui:template>
+                <Text text="{rolesModel>ROLE_NAME}" />
+            </ui:template>
+        </ui:Column>
+
+        <ui:Column width="24%" sortProperty="DESCRIPTION">
+            <Label text="Description" />
+            <ui:template>
+                <Text text="{rolesModel>DESCRIPTION}" />
+            </ui:template>
+        </ui:Column>
+
+        <ui:Column width="8%" sortProperty="ACTIVE">
+            <Label text="Active" />
+            <ui:template>
+                <Switch
+                    state="{rolesModel>ACTIVE}"
+                    change=".onRoleActiveToggle"
+                    type="AcceptReject"
+                />
+            </ui:template>
+        </ui:Column>
+
+        <ui:Column width="24%" sortProperty="CREATED_BY">
+            <Label text="Created By" />
+            <ui:template>
+                <Text text="{path:'rolesModel>CREATED_BY',   formatter: '.extractNameFromEmail'}" />
+            </ui:template>
+        </ui:Column>
+
+            <ui:Column width="10%" sortProperty="CREATED_DATE">
+            <Label text="Created Date" />
+            <ui:template>
+            <Text text="{ path: 'rolesModel>CREATED_DATE', formatter: '.formatter.formatDate' }"/>
+            </ui:template>
+        </ui:Column>
+
+           <ui:Column width="10%"  >
+            <Label text="Actions" />
+            <ui:template>
+            <HBox>
+           <Button text="" tooltip="Edit Role" icon="sap-icon://edit" press=".onEditRole" type="Transparent"></Button>
+           <Button text="" tooltip="Delete Role" id="btnSingleDelete"  icon="sap-icon://delete" press=".onSingleDelete" type="Transparent"
+            enabled="{= !${viewState>/multiMode} }"></Button>
+            <Button icon="sap-icon://person-placeholder" type="Transparent" tooltip="Assigned Users" press="usersAssigned"></Button>
+            </HBox>
+            </ui:template>
+        </ui:Column>
+
+    </ui:columns>
+
+</ui:Table>
+
+
+
+    </Page>
+    </f:beginColumnPages>
+
+     <f:midColumnPages>
+            <Page id="pageDetails" >
+                <Toolbar>
+                    <Title text="{path:'userRolesModel>/USER',formatter: '.extractNameFromEmail'}" level="H2"/>
+                    <ToolbarSpacer />
+                    <Button icon="sap-icon://full-screen"  type="Transparent" press="toggleScreens" tooltip="Enter Full-Screen Mode"></Button>
+                    <Button icon="sap-icon://decline" type="Transparent" tooltip="Close" press=".onCloseUserDetails"></Button>
+                </Toolbar>
+                <uxap:ObjectPageLayout id="opLayout" enableLazyLoading="false">
+
+    <uxap:ObjectPageSection 
+        id="secOverview" 
+        title="Overview"  class="noCaseTransform">
+        <uxap:ObjectPageSubSection>
+            <VBox class="sapUiSmallMargin" binding="{userRolesModel>/}">
+                <Text text="USER: {path:'userRolesModel>/USER',formatter: '.extractNameFromEmail'}" />
+            </VBox>
+        </uxap:ObjectPageSubSection>
+    </uxap:ObjectPageSection>
+
+    <uxap:ObjectPageSection 
+        id="secRoles" 
+        title="{i18n>roles}" class="noCaseTransform">
+
+        <uxap:ObjectPageSubSection>
+
+            <Table
+                id="innerRolesTable"
+                items="{userRolesModel>/roles}"
+                noDataText="No roles assigned">
+
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <SearchField
+                            id="searchInnerRole"
+                            width="50%"
+                            liveChange=".onInnerRoleSearch"
+                            placeholder="Search"
+                        />
+
+                        <ToolbarSpacer/>
+
+                        <HBox renderType="Bare">
+
+                            <Button
+                                text="Assign Role"
+                                icon="sap-icon://add"
+                                press=".onOpenAssignRole"
+                                type="Transparent"
+                                tooltip="Assign Roles to User"
+                            />
+
+                            <Button 
+                                icon="sap-icon://sort" 
+                                tooltip="Sort" 
+                                type="Transparent" 
+                                press=".OnsortBtnPress"
+                            />
+
+                            <MenuButton 
+                                icon="sap-icon://excel-attachment" 
+                                tooltip="Export/Import">
+
+                                <menu>
+                                    <Menu itemSelected="onMenuAction">
+                                        <MenuItem 
+                                            text="Export" 
+                                            icon="sap-icon://download" 
+                                            press=".onExportUserRoles"
+                                        />
+                                        <MenuItem 
+                                            text="Import" 
+                                            icon="sap-icon://upload"  
+                                            press=".onImportUserRoles"
+                                        />
+                                    </Menu>
+                                </menu>
+
+                            </MenuButton>
+
+                        </HBox>
+
+                    </OverflowToolbar>
+                </headerToolbar>
+
+                <columns>
+                    <Column><Text text="Name"/></Column>
+                    <Column><Text text="Description"/></Column>
+                    <Column><Text text="Access"/></Column>
+                    <Column width="60px"><Text text="Action"/></Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem type="Active" press=".onRoleRecordPress">
+                        <Text text="{userRolesModel>ROLE_NAME}" />
+                        <Text text="{userRolesModel>DESCRIPTION}" />
+                        <HBox >
+                         	<ObjectStatus text="Read" visible="{userRolesModel>READ}" inverted="true" state="Indication19" />
+                            <ObjectStatus text="Create" visible="{userRolesModel>CREATE}" inverted="true" state="Indication14" class="sapUiTinyMarginBegin"/>
+                            <ObjectStatus text="Update" visible="{userRolesModel>UPDATE}" inverted="true" state="Indication13" class="sapUiTinyMarginBegin"/>
+                            <ObjectStatus text="Delete" visible="{userRolesModel>DELETE}" inverted="true" state="Indication12" class="sapUiTinyMarginBegin"/>
+                        </HBox>
+                    
+                        <Button 
+                            icon="sap-icon://decline" 
+                            type="Transparent"  
+                            tooltip="Remove assignment" 
+                            press=".onUnassignRole"
+                        />
+                    </ColumnListItem>
+                </items>
+
+            </Table>
+
+        </uxap:ObjectPageSubSection>
+
+    </uxap:ObjectPageSection>
+
+</uxap:ObjectPageLayout>
+
+                <!-- <VBox class="sapUiSmallMargin">
+                    <VBox id="sectionOverview" class="sapUiSmallMarginBottom sapUiSmallMarginTop" binding="{userRolesModel>/}">
+                            <Title text="Overview" level="H3" />
+                            <Text text="E-Mail: {userRolesModel>USER}" />
+                            
+                        </VBox>
+
+                        <VBox id="sectionRoles" class="sapUiSmallMarginTop">
+                             
+                                <Title text="Roles" level="H3"/>
+                                
+                            
+                            <Table
+                                id="innerRolesTable"
+                                items="{userRolesModel>/roles}"
+                                noDataText="No roles assigned">
+                                
+                                <headerToolbar>
+                                    <OverflowToolbar >
+                                        <SearchField
+                                            id="searchInnerRole"
+                                            width="50%"
+                                            liveChange=".onInnerRoleSearch"
+                                            placeholder="Search"
+                                        />
+                                        <ToolbarSpacer />
+                                        <HBox renderType="Bare" class="sapUiTinyMargin">
+                                        <Button
+                                            text="Assign Role"
+                                            icon="sap-icon://add"
+                                            press=".onOpenAssignRole"
+                                            type="Transparent"
+                                            tooltip="Assign Roles to User"
+                                            class="sapUiTinyMarginBegin"
+                                        />
+                                        <Button icon="sap-icon://sort" tooltip="Sort" type="Transparent" press=".OnsortBtnPress"/>
+                                          <MenuButton text="" icon="sap-icon://excel-attachment" tooltip="Export/Import">
+			                                 <menu>
+                                            <Menu itemSelected="onMenuAction">
+                                              <MenuItem text="Export" icon="sap-icon://download" press=".onExportUserRoles" />
+                                                <MenuItem text="Import" icon="sap-icon://upload" press=".onImportUserRoles"/>
+                                            </Menu>
+                                         </menu>
+                                    </MenuButton>
+                                    </HBox>
+                                    </OverflowToolbar>
+                                </headerToolbar>
+                                <columns>
+                                    <Column><Text text="Name" /></Column>
+                                    <Column><Text text="Description" /></Column>
+                                    <Column width="60px"><Text text="Action" /></Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem  type="Active" press=".onRoleRecordPress">
+                                        <Text text="{userRolesModel>ROLE_NAME}" />
+                                        <Text text="{userRolesModel>DESCRIPTION}" />
+                                        <Button icon="sap-icon://decline" type="Transparent"  tooltip="Remove assignment" press=".onUnassignRole"/>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </VBox>
+                </VBox> -->
+                <VBox class="hiddenUploader">
+                <u:FileUploader
+    id="roleFileUploader"
+    uploadOnChange="false"
+    change=".onRoleFileSelected"
+    fileType="xlsx"
+     />
+                </VBox>
+            </Page>
+     </f:midColumnPages>
+
+     </f:FlexibleColumnLayout>
+</mvc:View>

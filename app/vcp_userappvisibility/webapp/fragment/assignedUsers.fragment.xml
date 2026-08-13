@@ -1,0 +1,27 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<Popover
+		id="myListPopover"
+		title="Assigned Users ({= ${/Users}.length })"
+		afterClose="handleAfterClose"
+		  class="noBottomBorder"
+		placement="Left">
+		<List
+			id="list"
+			items="{/Users}" >
+		<CustomListItem>
+    <HBox class="customFont">
+        <Text text="{path:'USER',   formatter: '.extractNameFromEmail'}" />
+    </HBox>
+</CustomListItem>
+		</List>
+		 <footer>
+            <Bar>
+                <contentRight>
+                    <Button text="Close" type="Ghost" press=".onClosePopover" />
+                </contentRight>
+            </Bar>
+        </footer>
+	</Popover>
+</core:FragmentDefinition>

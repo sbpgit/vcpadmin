@@ -1,0 +1,25 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<Popover
+		id="myPopoverSYSCON"
+		title="My Views"
+		class="sapUiResponsivePadding--header sapUiResponsivePadding--footer"
+		placement="Bottom"
+		initialFocus="idSaveAs">
+		<footer>
+			<OverflowToolbar >
+				<ToolbarSpacer />
+				<Button	id="idSaveSYSCON" text="Save" press="onSave" visible="false" />
+                <Button	id="idSaveAsSYSCON" text="Save As" press="onVariantSave" type="Emphasized" />
+                <Button	id="idManageSYSCON" text="Manage" press="onManageOpen" />
+			</OverflowToolbar>
+		</footer>
+		<List id="idMatListSYSCON"
+				items="{path: '/items1'}" mode="SingleSelectMaster" selectionChange="handleSelectPress" showSeparators="None"  >
+		<StandardListItem type="Active" 
+			title="{VARIANTNAME}"
+			/>
+	</List>
+	</Popover>
+</core:FragmentDefinition>

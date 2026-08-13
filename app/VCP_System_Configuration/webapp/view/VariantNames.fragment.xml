@@ -1,0 +1,41 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Dialog id="_IDGenDialog1SYSCON" title="Manage Views" class="sapUiContentPadding" contentWidth="50%" titleAlignment="Center">
+        <Toolbar id="IDGenToolbar1SYSCON">
+            <SearchField id="_IDGenSearchField1SYSCON"  liveChange="handleSearch" placeholder="View Name/User" />
+        </Toolbar>
+        <Table id="varNameListSYSCON" items="{path: '/items1'}"  sticky="ColumnHeaders">
+            <columns >
+                <Column id="_IDGenColumn1SYSCON" >
+                    <Text id="_IDGenText1SYSCON" text="View" />
+                </Column>
+                <Column id="_IDGenColumn3SYSCON" minScreenWidth="Tablet" demandPopin="true">
+                    <Text id="_IDGenText3SYSCON" text="Default" />
+                </Column>                
+                <Column id="_IDGenColumn6SYSCON" width="300px" minScreenWidth="Tablet" demandPopin="true">
+                    <Text id="_IDGenText6SYSCON" text="Created By" />
+                </Column>
+                <Column id="_IDGenColumn5SYSCON" visible="false" minScreenWidth="Tablet" demandPopin="true">
+                    <Text id="_IDGenText5SYSCON" text="Variant ID" />
+                </Column>
+                <Column id="_IDGenColumn7SYSCON" visible="true" hAlign="End" minScreenWidth="Tablet" demandPopin="true">
+                    <Text id="_IDGenText7SYSCON" text="" />
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem >
+                    <cells>
+                        <Text  text="{VARIANTNAME}" />
+                        <RadioButton  selected="{= ${DEFAULT} === 'Y'}" />
+                        <Text  text="{USER}" />
+                        <Text  text="{VARIANTID}" />
+                        <Button  icon="sap-icon://decline" visible="{=${VARIANTNAME}!=='Standard'}" press="onViewDelete" />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+        <buttons>
+            <Button id="_IDGenButtSYSCON" type='Emphasized' text="Save" press="onManage" />
+            <Button id="IDGenButton2SYSCON"  text="Close" press="handleManageClose" />
+        </buttons>
+    </Dialog>
+</core:FragmentDefinition>

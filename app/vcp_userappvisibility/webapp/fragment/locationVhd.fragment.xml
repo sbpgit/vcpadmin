@@ -1,0 +1,36 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+  <Dialog id="locationVHD" title="" resizable="true" draggable="true" contentWidth="600px" contentHeight="500px">
+    <content>
+      <Table id="locationVhdTable" mode="MultiSelect" selectionChange=".onLocationVhdSelectionChange"  sticky="ColumnHeaders,HeaderToolbar" growing="true" growingThreshold="50" items="{locationModel>/}">
+      <headerToolbar>
+        <OverflowToolbar>
+        <Title id="locVhdTableTitle" text="Locations" />
+      <ToolbarSpacer />
+          <SearchField
+              id="searchLocationVhd"
+              width="45%"
+              search=".onSearchLocationVhd"
+              placeholder="Search by Location ID"
+          />
+        </OverflowToolbar>
+      </headerToolbar>
+        <columns>
+          <Column><Text text="Location ID" /></Column>
+          <Column><Text text="Description" /></Column>
+        </columns>
+        <items>
+          <ColumnListItem>
+            <cells>
+              <Text text="{locationModel>LOCATION_ID}" />
+              <Text text="{locationModel>LOCATION_DESC}" />
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+    </content>
+    <buttons>
+      <Button text="OK" press=".onLocationVHConfirm" />
+      <Button text="Cancel" press=".onLocationVHCancel" />
+    </buttons>
+  </Dialog>
+</core:FragmentDefinition>

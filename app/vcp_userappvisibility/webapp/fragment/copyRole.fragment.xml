@@ -1,0 +1,46 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core"  xmlns:f="sap.ui.layout.form" >
+    <Dialog class="CreateDialog" contentWidth="40vw"  id ="CopyRoleDialog" title="Copy Role">
+        <content>
+<f:SimpleForm
+    layout="ResponsiveGridLayout"
+    editable="true"
+    labelSpanXL="3" labelSpanL="3" labelSpanM="4"
+    adjustLabelSpan="false"
+    columnsXL="1" columnsL="1" columnsM="1">
+
+    <f:content>
+        <Label text="Role Name" required="true" />
+        <Input id="copyRoletxt"
+               maxLength="100"
+               type="Text"
+               placeholder="Enter Role Name"
+               liveChange="onCopyRoleInputChange"
+               change="RoleNameCheck" />
+
+        <Label text="Role Description" />
+        <Input id="copyRoleDesc"
+               maxLength="200"
+               placeholder="Enter Role Description"
+                />
+
+        <Label text="Permissions" />
+        <HBox>
+            <CheckBox id="idcopyRead" enabled="false" text="Read" selected="true"/>
+            <CheckBox id="idcopyCreate" text="Create" class="sapUiTinyMarginBegin"/>
+            <CheckBox id="idcopyUpdate" text="Update" class="sapUiTinyMarginBegin"/>
+            <CheckBox id="idcopyDelete" text="Delete" class="sapUiTinyMarginBegin"/>
+        </HBox>
+
+    </f:content>
+</f:SimpleForm>
+
+
+        </content>
+        <beginButton>
+            <Button id="btnRoleCopy" text="Copy" press="CreateCopyRole" type="Success" enabled="false"  />
+        </beginButton>
+        <endButton>
+            <Button text="Close" type="Default" press="onCloseCopyRole" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

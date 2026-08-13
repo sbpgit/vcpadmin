@@ -1,0 +1,47 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form" >
+    <Dialog class="CreateDialog" contentWidth="30vw" id ="dialogUAV" title="Copy User">
+        <content>
+            <f:SimpleForm>
+                <f:content>
+                    <Label text="User" required="true" />
+                    <Input type="Email" id="User2UAV" liveChange= "onCopyLiveChange"  placeholder="Email ID" class="sapUiSmallMarginTopBottom" />
+
+                </f:content>
+            </f:SimpleForm>
+                         <Table
+            id="tblUserRoles"
+            mode="MultiSelect"
+            items="{path: '/aItems'}"
+            inset="false"
+            sticky="ColumnHeaders,HeaderToolbar,InfoToolbar"
+            class="oTable"
+            growing="true"
+            growingScrollToLoad="true" 
+            >
+              <columns>
+                <Column >
+                    <Text text="Role Name" />
+                </Column>
+                 <Column >
+                    <Text text="Description" />
+                </Column>
+                </columns>
+                <items>
+                <ColumnListItem type="Inactive" press=".onUserPress">
+                    <cells>
+                    <Label text="{ROLE_NAME}"></Label>
+                    <Label text="{DESCRIPTION}"></Label>
+                    </cells>
+                </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+        <Label text="" />
+        <beginButton>
+            <Button id="oCopyUAV" text="Create" type="Emphasized" press="onCopied" />
+        </beginButton>
+        <endButton>
+            <Button text="Cancel" type="Default" press="onReject1" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

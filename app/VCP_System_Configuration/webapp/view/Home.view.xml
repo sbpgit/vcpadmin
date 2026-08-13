@@ -1,0 +1,99 @@
+<mvc:View controllerName="vcpapp.vcpuserpreferences.controller.Home" xmlns:plugins="sap.m.plugins"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns:ux="sap.uxap"  xmlns:l="sap.ui.layout"
+    xmlns="sap.m">
+       <ux:ObjectPageLayout id="ObjectPageLayoutSYSCON" headerContentPinned="true">
+        <ux:headerTitle>
+            <ux:ObjectPageDynamicHeaderTitle >
+                <ux:expandedHeading>
+                 <!-- <l:HorizontalLayout>
+                    <Label id="idVariantNameSYSCON" required="false" text="" class="Text" />
+                        <ToggleButton id="idDropDownSYSCON" icon="sap-icon://slim-arrow-down" press="onDropDownPress" />
+                  
+                    </l:HorizontalLayout> -->
+                      
+                </ux:expandedHeading>
+                <ux:snappedHeading>
+                <l:VerticalLayout>
+                    
+						<Title id="_IDGenTitle2SYSCON" text="{i18n>title}" class="sapUiLargeMarginEnd" />
+                            </l:VerticalLayout>  
+                </ux:snappedHeading>
+                 <ux:navigationActions>
+                            <Button class="classHdr" icon="sap-icon://sys-help" id="idNav3SYSCON" press="onNavPress" type="Emphasized" tooltip="Help Document" />
+                        </ux:navigationActions>
+            </ux:ObjectPageDynamicHeaderTitle>
+        </ux:headerTitle>
+            <ux:headerContent>
+              
+
+                <l:VerticalLayout class="sapUiMediumMarginEnd">
+                    <Label text="" />
+                    <SearchField id="headPrefSearchSYSCON" width="300px" liveChange="onSearchPreferences" placeholder="{i18n>prefSearch}" search="onSearchPreferences" tooltip="{i18n>prefSearch}"/>
+                </l:VerticalLayout>
+                <l:VerticalLayout class="sapUiMediumMarginEnd">
+                    <Label id="_IDGenLabel2SYSCON" text="{i18n>prefID}" required="false" />
+                    <Input id="idParameterSYSCON" width="300px" value="" placeholder="{i18n>prefID}" showValueHelp="true" valueHelpOnly="true" valueHelpRequest="prefValueHelp" />
+                </l:VerticalLayout>
+
+
+                <l:VerticalLayout>
+                    <Label id="_IDGenLabel12SYSCON" text="" />
+                    <Button id="_IDGenButton1SYSCON" text="Go" type="Emphasized" press="getData" tooltip="Get data based on filters" class="sapUiTinyMarginEnd" />
+                </l:VerticalLayout>
+                <l:VerticalLayout>
+                    <Label id="_IDGenLabel13SYSCON" text="" />
+                    <Button id="_IDGenButton2SYSCON" text="Reset" type="Transparent" press="onReset" tooltip="Reset" />
+                </l:VerticalLayout>
+                        
+           
+        </ux:headerContent>
+        <ux:sections>
+            <ux:ObjectPageSection id="_IDGenObjectPageSection1SYSCON" showTitle="false">
+                <ux:subSections>
+                    <ux:ObjectPageSubSection id="_IDGenObjectPageSubSection1SYSCON">
+                        <ux:blocks>
+                          <Table id="idPreferencesSYSCON" items="{path: '/results'}" mode="SingleSelectMaster" sticky="HeaderToolbar,ColumnHeaders"
+                          fixedLayout="false" contextualWidth="Auto" growing="true" growingThreshold="100">
+                                 <headerToolbar>
+                        <OverflowToolbar id="_IDGenOverflowToolbar1SYSCON">
+                            <Title id="_IDGenTitle1aaSYSCON" text="Configurations ({/results/length})" level="H2" />
+                            <ToolbarSpacer id="_IDGenToolbarSpacer1SYSCON" />
+                            <Button text="Sync Templates" type="Transparent" id="btnTemplateSYSCON" press="runTemplates"
+                                tooltip="Sync Templates" icon="sap-icon://synchronize"></Button>
+                           
+                            <content />
+                        </OverflowToolbar>
+                    </headerToolbar>
+                          <dependents>
+                        <plugins:ColumnResizer id="_IDGenColumnResizer1SYSCON" />
+                    </dependents>
+                <columns>
+                    <Column hAlign="Left" vAlign="Middle">
+                        <Text text="{i18n>prefID}" />
+                    </Column>
+                    <Column hAlign="Left" vAlign="Middle">
+                        <Text text="{i18n>configID}" />
+                    </Column>
+                    <Column hAlign="Left" vAlign="Middle">
+                        <Text text="{i18n>val}"/>
+                    </Column>
+                      <Column hAlign="Center" vAlign="Middle">
+                        <Text text=""/>
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <Text text="{DESCRIPTION}"/>
+                        <Text text="{PARAMETER}"/>
+                        <Text text="{PARAMETER_VALUE}"/>
+                        <Button text="" icon="sap-icon://edit" press="editPreference" tooltip="Edit" type="Emphasized"></Button>
+                    </ColumnListItem>
+                </items>
+            </Table>                            
+                        </ux:blocks>
+                    </ux:ObjectPageSubSection>
+                </ux:subSections>
+            </ux:ObjectPageSection>
+        </ux:sections>
+    </ux:ObjectPageLayout>
+</mvc:View>

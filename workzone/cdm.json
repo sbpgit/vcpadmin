@@ -1,0 +1,152 @@
+[
+  {
+    "_version": "3.0",
+    "identification": {
+      "id": "vcpadmin-catalog",
+      "title": "catalog.vcpadmin.title",
+      "entityType": "catalog"
+    },
+    "payload": {
+      "viz": [
+         {
+          "appId": "vcpapp.vcpuserappvisibilityrole",
+          "vizId": "user-app-Display"
+        },
+        {
+          "appId": "vcpapp.vcpuserpreferences",
+          "vizId": "getUserPreferences-Display"
+        },
+        {
+          "appId": "vcpapp.vcpvariantmanagement",
+          "vizId": "VariantManagement-display"
+        }
+      ]
+    },
+    "texts": [
+      {
+        "locale": "",
+        "textDictionary": {
+          "catalog.vcpadmin.title": "VCP Sass Location Management"
+        }
+      }
+    ]
+  },
+  {
+    "_version": "3.0",
+    "identification": {
+      "id": "vcpadmin-group",
+      "title": "Admin",
+      "entityType": "group"
+    },
+    "payload": {
+      "viz": [
+         {
+          "appId": "vcpapp.vcpuserappvisibilityrole",
+          "vizId": "user-app-Display"
+        },
+        {
+          "appId": "vcpapp.vcpuserpreferences",
+          "vizId": "getUserPreferences-Display"
+        },
+        {
+          "appId": "vcpapp.vcpvariantmanagement",
+          "vizId": "VariantManagement-display"
+        }
+      ]
+    },
+    "texts": [
+      {
+        "locale": "",
+        "textDictionary": {
+          "group.vcpadmin.title": "Admin"
+        }
+      }
+    ]
+  },
+  {
+    "_version": "3.0",
+    "identification": {
+      "id": "vcpadminRole",
+      "entityType": "role",
+      "title": "VCP Admin Role",
+      "description": "VCP Admin Role"
+    },
+    "payload": {
+      "apps": [
+        {
+          "id": "vcpapp.vcpuserappvisibilityrole"
+        },
+        {
+          "id": "vcpapp.vcpuserpreferences"
+        },
+        {
+          "id": "vcpapp.vcpvariantmanagement"
+        }
+      ],
+      "catalogs": [
+        {
+          "id": "vcpadmin-catalog"
+        }
+      ],
+      "groups": [
+        {
+          "id": "vcpadmin-group"
+        }
+      ],
+      "spaces": [
+        {
+          "id": "vcpadmin-space"
+        }
+      ]
+    }
+  },
+  {
+    "_version": "3.2.0",
+    "identification": {
+      "id": "vcpadmin-page",
+      "title": "vcpadmin",
+      "entityType": "page"
+    },
+    "payload": {
+      "layout": {
+        "sectionLayout": "tabbed"
+      },
+      "sections": [
+        {
+          "id": "vcpadmin-section-1",
+          "title": "Admin",
+          "viz": [
+             {
+              "appId": "vcpapp.vcpuserappvisibilityrole",
+              "vizId": "user-app-Display"
+            },
+            {
+              "appId": "vcpapp.vcpuserpreferences",
+              "vizId": "getUserPreferences-Display"
+            },
+            {
+              "appId": "vcpapp.vcpvariantmanagement",
+              "vizId": "VariantManagement-display"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "_version": "3.2.0",
+    "identification": {
+      "id": "vcpadmin-space",
+      "title": "Admin",
+      "entityType": "space"
+    },
+    "payload": {
+      "contentNodes": [
+        {
+          "id": "vcpadmin-page",
+          "type": "page"
+        }
+      ]
+    }
+  }
+]

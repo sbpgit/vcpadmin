@@ -1,0 +1,21 @@
+<core:FragmentDefinition id="_IDGenFragmentDefinition1" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+    <Dialog id="openDialogSYSCON" title="Create Variant" afterClose="onAfterClose">
+        <f:SimpleForm id="createVariantSYSCON" visible="true" editable="true" layout="ResponsiveGridLayout" adjustLabelSpan="false" emptySpanL="6" columnsL="1">
+            <f:content>
+                <VBox id="_IDGenVBox123SYSCON">
+                    <VBox id="_IDGenVBox2SYSCON">
+                        <Label id="_IDGenLabel1VSYSCON" text="View:" required="true"/>
+                        <Input value="" id="idInputSYSCON" liveChange="checkName" valueStateText="The view name already exists.Please enter a different name."/>
+                    </VBox>
+                    <CheckBox id="_IDGenCheckBox1SYSCON" text="Set as Default" />
+                    <!-- <CheckBox id="_IDGenCheckBox2" text="Public" /> -->
+                    <CheckBox id="_IDGenCheckBox3SYSCON" text="Apply Automatically" visible="false" />
+                </VBox>
+            </f:content>
+        </f:SimpleForm>
+        <buttons>
+            <Button id="idSaveBtnSYSCON" text="Save" press="onCreate" type="Emphasized"/>
+            <Button id="idCanBtnSYSCON"  text="Close" press="onSaveClose" />
+        </buttons>
+    </Dialog>
+</core:FragmentDefinition>

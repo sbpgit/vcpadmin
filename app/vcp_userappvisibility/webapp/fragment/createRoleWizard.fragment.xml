@@ -1,0 +1,182 @@
+<core:FragmentDefinition
+    
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.f"
+    xmlns:form="sap.ui.layout.form"
+    >
+
+    	<Dialog
+		id="roleWizardDialog"
+		showHeader="false"
+		verticalScrolling="false"
+		contentHeight="70%"
+		contentWidth="60%">
+		<f:DynamicPage
+			stickySubheaderProvider="CreateProductWizard"
+			toggleHeaderOnTitleClick="false"
+			class="sapUiNoContentPadding"
+			showFooter="true">
+			<f:title>
+				<f:DynamicPageTitle>
+					<f:heading>
+						<Title id="roleWizardTitle" text="{i18n>wizardTitleCreate}"/>
+					</f:heading>
+				</f:DynamicPageTitle>
+			</f:title>
+			<f:content>
+
+        <Wizard id="roleWizard"
+             showNextButton="false" class="sapUiNoContentPadding" renderMode="Page" navigationChange="handleNavigationChange"
+            >
+            <WizardStep id="step1" title="Role Details" >
+                	<form:SimpleForm
+								editable="true" layout="ResponsiveGridLayout"
+								>
+                        <Label text="Role Name" required="true"/>
+                        <Input valueStateText="Enter Role Name"
+                                value="{wizardModel>/roleName}"
+                                liveChange="additionalInfoValidation"
+                                change="onRoleNameChange"
+                                id="roleNameInput"
+                                width="600px"  maxLength="100" />
+                        <Label text="Description"/>
+                        <Input id="descInput" liveChange="additionalInfoValidation" value="{wizardModel>/description}" width="600px" maxLength="200"/>
+						
+                        <Label text="Locations" />
+                        <MultiInput
+                            id="idLocationInput"
+                            showValueHelp="true"
+                            placeholder="Select Locations"
+                            valueHelpRequest=".onLocationValueHelp"
+                            tokenUpdate="locationChange"
+                            tokens="{path: 'wizardModel>/selectedLocations', templateShareable:false}" width="600px">
+                            <tokens>
+                                <Token text="{wizardModel>LOCATION_ID}" />
+                            </tokens>
+                        </MultiInput>
+
+                        <Label text="MRP Groups" />
+                        
+                        <MultiComboBox
+                        id="idMrpGroupMCB"
+                        selectionChange="onMRPGroupChange"
+                        
+                            width="400px"
+                            items="{
+                                path: 'UniqMrpGroupsModel>/'
+                            }">
+                            <core:ListItem key="{UniqMrpGroupsModel>MRP_GROUP}" text="{UniqMrpGroupsModel>MRP_GROUP}" />
+                            
+                        </MultiComboBox>
+                        <Label text="Material Types" />
+                        <MultiComboBox
+                            id="idMaterialTypeMCB"
+                            selectionChange="onMaterialTypeChange"
+                            width="400px"
+                            items="{
+                                path: 'UniqMaterialTypesModel>/'
+                            }" >
+                            <core:ListItem key="{UniqMaterialTypesModel>PROD_TYPE}" text="{UniqMaterialTypesModel>PROD_TYPE}" />
+                        </MultiComboBox>
+
+                        <Label text="Configurable Products"/>
+                        <MultiInput
+                            id="idProductInput"
+                            showValueHelp="true"
+                            placeholder="Select Configurable Products"
+                            valueHelpRequest=".onProductValueHelp"
+                             tokenUpdate="productChange"
+                            tokens="{path: 'wizardModel>/selectedProducts', templateShareable:false}" width="600px">
+                            <tokens>
+                                <Token text="{wizardModel>PRODUCT_ID}" />
+                            </tokens>
+                        </MultiInput>
+                
+                </form:SimpleForm>
+            </WizardStep>
+
+            <WizardStep id="step2" title="Role Permissions">
+                <VBox class="sapUiSmallMargin">
+                    <HBox class="sapUiSmallMargin">
+                        <CheckBox class="sapUiSmallMarginEnd myCheckBox" id="chkRoleRead" text="Read" select=".onPermSelect" enabled="false" selected="{wizardModel>/rolePerms/READ}" />
+                        <CheckBox class="sapUiSmallMarginEnd myCheckBox" id="chkRoleCreate" text="Create" select=".onPermSelect" selected="{wizardModel>/rolePerms/CREATE}" />
+                        <CheckBox class="sapUiSmallMarginEnd myCheckBox" id="chkRoleUpdate" text="Update" select=".onPermSelect" selected="{wizardModel>/rolePerms/UPDATE}" />
+                        <CheckBox class="sapUiSmallMarginEnd myCheckBox" id="chkRoleDelete" text="Delete" select=".onPermSelect" selected="{wizardModel>/rolePerms/DELETE}" />
+                    </HBox>
+
+                </VBox>
+            </WizardStep>
+            
+            <WizardStep id="step3" title="Review">
+
+    <form:SimpleForm
+        editable="false"
+        layout="ResponsiveGridLayout"
+        class="sapUiSmallMargin">
+
+        <!-- Role Name -->
+        <Label text="Role Name"/>
+        <Text text="{wizardModel>/roleName}"/>
+
+        <!-- Description -->
+        <Label text="Description"/>
+        <Text text="{wizardModel>/description}"/>
+
+        <!-- Locations -->
+        <Label text="Locations"/>
+        <ExpandableText id="reviewLoc"
+            overflowMode="Popover"
+            maxCharacters="200" />
+
+        <!-- MRP Groups -->
+        <Label text="MRP Groups"/>
+        <ExpandableText
+            text="{path: 'wizardModel>/selectedMrpGroups', formatter: '.formatMrpGroups'}"
+            overflowMode="Popover"
+            maxCharacters="100" />
+
+        <!-- Material Types -->
+        <Label text="Material Types"/>
+        <ExpandableText
+            text="{path: 'wizardModel>/selectedMaterialTypes', formatter: '.formatMatTypes'}"
+            overflowMode="Popover"
+            maxCharacters="100" />
+
+        <!-- Products -->
+        <Label text="Configurable Products"/>
+        <ExpandableText id="reviewProd"
+            overflowMode="Popover"
+            maxCharacters="200" />
+
+        <!-- Permissions -->
+        <Label text="Permissions"/>
+        <ExpandableText
+            text="{= ${wizardModel>/rolePerms/READ} ? 'Read' : '' }
+                {= ${wizardModel>/rolePerms/CREATE} ? ', Create' : '' }
+                {= ${wizardModel>/rolePerms/UPDATE} ? ', Update' : '' }
+                {= ${wizardModel>/rolePerms/DELETE} ? ', Delete' : '' }"/>
+
+
+    </form:SimpleForm>
+
+</WizardStep>
+
+            
+        </Wizard>
+        </f:content>
+        <f:footer>
+			<OverflowToolbar>
+				<ToolbarSpacer/>
+                    <Button text="Previous Step" visible="{buttonModel>/backButtonVisible}" press="onDialogBackButton" />
+					<Button id="nextwizardBtnID" text="Next Step" type="Emphasized" enabled="{buttonModel>/nextButtonEnabled}" visible="{buttonModel>/nextButtonVisible}" press="onDialogNextButton" />
+					<Button text="Review" type="Emphasized" visible="{buttonModel>/reviewButtonVisible}" press="onDialogNextButton" />
+					<Button text="Create" id="btnWizardCreate" type="Emphasized" visible="{buttonModel>/finishButtonVisible}" press="handleWizardSubmit('Create')" />
+                    <Button text="Update"  id="btnWizardUpdate"  type="Emphasized" visible="{buttonModel>/finishUpdateButtonVisible}" press="handleWizardSubmit('Update')" />
+					<Button	text="Cancel" type="Transparent" press="handleWizardCancel"/>
+            </OverflowToolbar>
+		</f:footer>
+        
+    	</f:DynamicPage>
+	</Dialog>
+</core:FragmentDefinition>
