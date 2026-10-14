@@ -3,6 +3,7 @@ ID: vcpadmin
 version: 1.0.0
 description: "A simple CAP project."
 parameters:
+  subaccount-subdomain: changeme
   enable-parallel-deployments: true
   deploy_mode: html5-repo
 build-parameters:
@@ -146,7 +147,7 @@ resources:
               Name: vcpadmin-workzone-runtime
               ProxyType: Internet
               Type: HTTP
-              URL: https://mttsbpdigital.launchpad.cfapps.us10.hana.ondemand.com
+              URL: https://sbp-mttdev.launchpad.cfapps.us10.hana.ondemand.com
             existing_destinations_policy: update
 
   - name: vcpadmin-html5-repo-host
